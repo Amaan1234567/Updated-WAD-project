@@ -1,6 +1,6 @@
-import "./App.css";
-import { useAuth } from "react-oidc-context";
 import axios from "axios";
+import { useAuth } from "react-oidc-context";
+import "./App.css";
 
 function App() {
   const auth = useAuth();

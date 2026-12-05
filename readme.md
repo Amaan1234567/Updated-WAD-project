@@ -1,6 +1,6 @@
 backend services list
 
-1. products service 
+1. products service
 2. orders service
 3. users service
 4. bestsellers service
@@ -9,19 +9,18 @@ backend services list
 7. sellers service
 8. resource upload and download service (to handle objects in s3)
 
-
 ### products service
 
-| column_name | type | purpose |
-|---|---|---|
-| product_id | varchar | primary key id |
-| product_name | varchar | name of product |
-| product_description | varchar | description of product |
-| product_wiki_link | varchar | wikipedia link of plant or seed etc |
-| product_resource_links | varchar | resource links to pictures and videos
-| price | real | price in rupees |
-| discount | real | % discount |
-| product_type | ENUM type('plant','seed','supplies','tools') | ENUM for storing which category of product it is 
+| column_name            | type                                         | purpose                                          |
+| ---------------------- | -------------------------------------------- | ------------------------------------------------ |
+| product_id             | varchar                                      | primary key id                                   |
+| product_name           | varchar                                      | name of product                                  |
+| product_description    | varchar                                      | description of product                           |
+| product_wiki_link      | varchar                                      | wikipedia link of plant or seed etc              |
+| product_resource_links | varchar                                      | resource links to pictures and videos            |
+| price                  | real                                         | price in rupees                                  |
+| discount               | real                                         | % discount                                       |
+| product_type           | ENUM type('plant','seed','supplies','tools') | ENUM for storing which category of product it is |
 
 APIs:
 
@@ -33,15 +32,15 @@ APIs:
 
 ### orders service
 
-| column_name | type | purpose |
-|---|---|---|
-| order_id | varchar | primary key id |
-| customer_id | varchar | foreign key referencing users table |
-| order_date | datetime | timestamp when order was created |
-| total_amount | real | total price of order in rupees |
-| order_status | ENUM type('pending','confirmed','shipped','delivered','cancelled') | current status of the order |
-| delivery_address | varchar | address where order should be delivered |
-| payment_method | varchar | payment method used (credit card, debit card, UPI, etc) |
+| column_name      | type                                                               | purpose                                                 |
+| ---------------- | ------------------------------------------------------------------ | ------------------------------------------------------- |
+| order_id         | varchar                                                            | primary key id                                          |
+| customer_id      | varchar                                                            | foreign key referencing users table                     |
+| order_date       | datetime                                                           | timestamp when order was created                        |
+| total_amount     | real                                                               | total price of order in rupees                          |
+| order_status     | ENUM type('pending','confirmed','shipped','delivered','cancelled') | current status of the order                             |
+| delivery_address | varchar                                                            | address where order should be delivered                 |
+| payment_method   | varchar                                                            | payment method used (credit card, debit card, UPI, etc) |
 
 APIs:
 
@@ -53,17 +52,17 @@ APIs:
 
 ### users service
 
-| column_name | type | purpose |
-|---|---|---|
-| user_id | varchar | primary key id |
-| email | varchar | email address (unique) |
-| full_name | varchar | user's full name |
-| phone | varchar | contact phone number |
-| address | varchar | residential address |
-| city | varchar | city of residence |
-| pincode | varchar | postal code |
-| user_type | ENUM type('customer','admin','staff') | type of user account |
-| created_at | datetime | account creation timestamp |
+| column_name | type                                  | purpose                    |
+| ----------- | ------------------------------------- | -------------------------- |
+| user_id     | varchar                               | primary key id             |
+| email       | varchar                               | email address (unique)     |
+| full_name   | varchar                               | user's full name           |
+| phone       | varchar                               | contact phone number       |
+| address     | varchar                               | residential address        |
+| city        | varchar                               | city of residence          |
+| pincode     | varchar                               | postal code                |
+| user_type   | ENUM type('customer','admin','staff') | type of user account       |
+| created_at  | datetime                              | account creation timestamp |
 
 APIs:
 
@@ -74,14 +73,14 @@ APIs:
 
 ### bestsellers service
 
-| column_name | type | purpose |
-|---|---|---|
-| bestseller_id | varchar | primary key id |
-| product_id | varchar | foreign key referencing products table |
-| sales_count | int | number of units sold |
-| revenue | real | total revenue generated in rupees |
-| rating | real | average customer rating (0-5) |
-| last_updated | datetime | timestamp of last metrics update |
+| column_name   | type     | purpose                                |
+| ------------- | -------- | -------------------------------------- |
+| bestseller_id | varchar  | primary key id                         |
+| product_id    | varchar  | foreign key referencing products table |
+| sales_count   | int      | number of units sold                   |
+| revenue       | real     | total revenue generated in rupees      |
+| rating        | real     | average customer rating (0-5)          |
+| last_updated  | datetime | timestamp of last metrics update       |
 
 APIs:
 
@@ -93,14 +92,14 @@ APIs:
 
 ### recommendation service
 
-| column_name | type | purpose |
-|---|---|---|
-| recommendation_id | varchar | primary key id |
-| user_id | varchar | foreign key referencing users table |
-| product_id | varchar | foreign key referencing products table |
-| score | real | recommendation score (0-1) indicating relevance |
-| reason | ENUM type('popular','trending','similar','frequently_bought_together','personalized') | reason for recommendation |
-| created_at | datetime | timestamp when recommendation was generated |
+| column_name       | type                                                                                  | purpose                                         |
+| ----------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| recommendation_id | varchar                                                                               | primary key id                                  |
+| user_id           | varchar                                                                               | foreign key referencing users table             |
+| product_id        | varchar                                                                               | foreign key referencing products table          |
+| score             | real                                                                                  | recommendation score (0-1) indicating relevance |
+| reason            | ENUM type('popular','trending','similar','frequently_bought_together','personalized') | reason for recommendation                       |
+| created_at        | datetime                                                                              | timestamp when recommendation was generated     |
 
 APIs:
 

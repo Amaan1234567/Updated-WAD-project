@@ -186,6 +186,10 @@ public class PermissionCacheService {
     }
 
     public Optional<RoutePermission> resolveRoute(String method, String path) {
+        if (method == null || method.isBlank() || path == null || path.isBlank()) {
+            return Optional.empty();
+        }
+
         return routePermissionsCache.stream()
                 .filter(route -> route.getMethod().equals(method)
                         && pathMatcher.match(route.getPathPattern(), path))

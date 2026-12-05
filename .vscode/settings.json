@@ -3,4 +3,9 @@
     "java.configuration.updateBuildConfiguration": "automatic",
     "java.server.launchMode": "Standard",
     "postman.settings.dotenv-detection-notification-visibility": false,
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit"
+    },
+    "java.format.settings.url": "eclipse-formatter.xml"
 }

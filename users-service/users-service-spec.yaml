@@ -38,7 +38,7 @@ paths:
           description: "Not Found"
         "500":
           description: "Server Error"
-      
+
   /users/register:
     post:
       summary: registers a new user
@@ -82,10 +82,7 @@ paths:
           description: "Not Found"
         "500":
           description: "Server Error"
-  
-        
-              
-              
+
 components:
   schemas:
     new_user:
@@ -107,8 +104,8 @@ components:
           example: general kenobi
           pattern: /^\p{L}+([\s'-]\p{L}+)*$/u
         phone:
-         type: integer
-         example: 9099472349
+          type: integer
+          example: 9099472349
         address:
           type: string
           pattern: ^[a-zA-Z0-9\s.,'#-]{3,100}$
@@ -150,8 +147,8 @@ components:
           example: general kenobi
           pattern: /^\p{L}+([\s'-]\p{L}+)*$/u
         phone:
-         type: integer
-         example: 9099472349
+          type: integer
+          example: 9099472349
         address:
           type: string
           pattern: ^[a-zA-Z0-9\s.,'#-]{3,100}$
@@ -169,13 +166,7 @@ components:
           example: 560071
         user_type:
           type: string
-          enum :
-            [
-              "user",
-              "admin",
-              "csr",
-              "custom"
-            ]
+          enum: ["user", "admin", "csr", "custom"]
     user_update:
       type: object
       required:
@@ -197,8 +188,8 @@ components:
           example: general kenobi
           pattern: /^\p{L}+([\s'-]\p{L}+)*$/u
         phone:
-         type: integer
-         example: 9099472349
+          type: integer
+          example: 9099472349
         address:
           type: string
           pattern: ^[a-zA-Z0-9\s.,'#-]{3,100}$
@@ -216,12 +207,4 @@ components:
           example: 560071
         user_type:
           type: string
-          enum :
-            [
-              "user",
-              "admin",
-              "csr",
-              "custom"
-            ]
-
-
+          enum: ["user", "admin", "csr", "custom"]

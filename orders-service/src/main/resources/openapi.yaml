@@ -3,19 +3,19 @@ info:
   title: Orders Api
   version: "1.0"
 servers:
-- url: http://orders-service/v1
+  - url: http://orders-service/v1
 paths:
   /orders/user/{user_id}:
     get:
       parameters:
-      - description: Numeric id of user whose orders to get
-        explode: false
-        in: path
-        name: user_id
-        required: true
-        schema:
-          type: integer
-        style: simple
+        - description: Numeric id of user whose orders to get
+          explode: false
+          in: path
+          name: user_id
+          required: true
+          schema:
+            type: integer
+          style: simple
       responses:
         "200":
           description: OK
@@ -25,18 +25,18 @@ paths:
           description: Server Error
       summary: Get a users Orders
       x-accepts:
-      - application/json
+        - application/json
   /orders/{order_id}:
     delete:
       parameters:
-      - description: Numeric id of order to delete
-        explode: false
-        in: path
-        name: order_id
-        required: true
-        schema:
-          type: integer
-        style: simple
+        - description: Numeric id of order to delete
+          explode: false
+          in: path
+          name: order_id
+          required: true
+          schema:
+            type: integer
+          style: simple
       responses:
         "200":
           description: OK
@@ -46,17 +46,17 @@ paths:
           description: Server Error
       summary: delete a order based on id
       x-accepts:
-      - application/json
+        - application/json
     get:
       parameters:
-      - description: Numeric id of order to get
-        explode: false
-        in: path
-        name: order_id
-        required: true
-        schema:
-          type: integer
-        style: simple
+        - description: Numeric id of order to get
+          explode: false
+          in: path
+          name: order_id
+          required: true
+          schema:
+            type: integer
+          style: simple
       responses:
         "200":
           description: OK
@@ -66,7 +66,7 @@ paths:
           description: Server Error
       summary: Get a order based on id
       x-accepts:
-      - application/json
+        - application/json
   /orders/:
     post:
       requestBody:
@@ -83,7 +83,7 @@ paths:
       summary: create an order
       x-content-type: application/json
       x-accepts:
-      - application/json
+        - application/json
     put:
       requestBody:
         content:
@@ -100,7 +100,7 @@ paths:
           description: Server Error
       x-content-type: application/json
       x-accepts:
-      - application/json
+        - application/json
 components:
   schemas:
     order:
@@ -121,11 +121,11 @@ components:
           type: number
         order_status:
           enum:
-          - PENDING_PAYMENT
-          - CONFIRMED
-          - SHIPPED
-          - DELIVERED
-          - CANCELLED
+            - PENDING_PAYMENT
+            - CONFIRMED
+            - SHIPPED
+            - DELIVERED
+            - CANCELLED
           type: string
         delivery_address:
           type: string
@@ -137,12 +137,12 @@ components:
             $ref: "#/components/schemas/order_item"
           type: array
       required:
-      - customer_id
-      - delivery_address
-      - order_id
-      - order_status
-      - payment_details
-      - total_amount
+        - customer_id
+        - delivery_address
+        - order_id
+        - order_status
+        - payment_details
+        - total_amount
       type: object
     order_item:
       properties:
@@ -163,9 +163,9 @@ components:
           minimum: 0
           type: number
       required:
-      - order_id
-      - price_per_unit
-      - product_id
-      - quantity
-      - subtotal
+        - order_id
+        - price_per_unit
+        - product_id
+        - quantity
+        - subtotal
       type: object

@@ -41,7 +41,7 @@
   color: #888;
 }
 
-.container{
+.container {
   display: flex;
   gap: 20px;
 }

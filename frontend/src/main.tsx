@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { AuthProvider, type AuthProviderProps } from "react-oidc-context";
-import "./index.css";
 import App from "./App.tsx";
+import "./index.css";
 
 const oidcConfig: AuthProviderProps = {
   authority: "http://localhost:8090/realms/plantio",
