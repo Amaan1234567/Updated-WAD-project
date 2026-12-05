@@ -2,10 +2,12 @@ package com.users_service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
+@Transactional
 @Service
 public class UsersService {
 
@@ -35,15 +37,9 @@ public class UsersService {
         }
     }
 
-    public void createUserApi(NewUserApi newUserApi) {
+    public void createUser(NewUser newUserApi) {
         setRlsContext();
         User user = User.newUserApiToUser(newUserApi);
-        userRepository.save(user);
-    }
-
-    public void createUser(NewUser newUser) {
-        setRlsContext();
-        User user = User.newUserToUser(newUser);
         userRepository.save(user);
     }
 

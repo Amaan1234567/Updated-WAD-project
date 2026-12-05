@@ -9,7 +9,7 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         jdbc:
-          prepare_replacement: 'true'
+          prepare_replacement: "true"
   application:
     name: users-service
   datasource:
@@ -23,15 +23,15 @@ spring:
       write-dates-as-timestamps: false
 eureka:
   client:
-    register-with-eureka: 'true'
+    register-with-eureka: "true"
     service-url:
       defaultZone: http://discovery-server:8761/eureka/
-    fetch-registry: 'true'
+    fetch-registry: "true"
   instance:
-    prefer-ip-address: 'true'
+    prefer-ip-address: "true"
 springdoc:
   enable-native-support: true
 server:
-  port: '8086'
+  port: "8086"
 logging:
   request-body-enabled: false

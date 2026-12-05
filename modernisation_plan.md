@@ -1,4 +1,5 @@
 # Plant.io Modernization Plan
+
 ## Your Plant Selling Website - Complete Stack & Architecture
 
 ---
@@ -6,6 +7,7 @@
 ## ✅ What You Already Have
 
 **Backend (Spring Boot):**
+
 - ✅ Products Service - DONE and working with Supabase PostgreSQL
 - ⏳ Orders Service - Planned
 - ⏳ Users Service - Planned
@@ -13,11 +15,13 @@
 - ⏳ Recommendation Service - Planned
 
 **Database:**
+
 - ✅ Supabase PostgreSQL (cloud-hosted at `db.soqgpysuxixbzbbdhbno.supabase.co`)
 - ✅ Schema: `plant_io`
 - ✅ Products table implemented
 
 **Tech Stack:**
+
 - ✅ Spring Boot 3.4.1
 - ✅ Java 21
 - ✅ PostgreSQL driver
@@ -32,6 +36,7 @@
 **Framework:** React 18 + Vite + TypeScript
 
 **Why this choice:**
+
 - You know React + Vite already ✓
 - Fast development and hot reload ✓
 - TypeScript for type safety ✓
@@ -40,6 +45,7 @@
 **UI Framework:** shadcn/ui + Tailwind CSS
 
 **Why this choice:**
+
 - Modern, beautiful components perfect for plant shop
 - Copy-paste components you fully control
 - Tailwind CSS is industry standard
@@ -47,6 +53,7 @@
 - Way better than IBM Carbon for public-facing sites
 
 **State Management:**
+
 - **TanStack Query (React Query)** - for API calls, caching, server state
 - **Zustand** - for cart, UI state, user preferences
 
@@ -57,6 +64,7 @@
 **HTTP Client:** Axios with interceptors
 
 **File Structure:**
+
 ```
 frontend/
 ├── src/
@@ -106,6 +114,7 @@ frontend/
 **Your Current Setup:** Connecting directly to cloud Supabase
 
 **Issues with current approach:**
+
 1. ❌ No local development (cloud DB only)
 2. ❌ Hard to test without internet
 3. ❌ No API Gateway (frontend calls each service directly)
@@ -167,6 +176,7 @@ frontend/
 **My Strong Recommendation: Drop Clerk, Use Only Supabase Auth**
 
 **Why:**
+
 1. ✅ Simpler - one auth system instead of two
 2. ✅ Cheaper - included in Supabase (vs $25+/month for Clerk)
 3. ✅ Better integration with your PostgreSQL database
@@ -183,17 +193,19 @@ frontend/
 ```typescript
 // Frontend - Login with Google
 const { data, error } = await supabase.auth.signInWithOAuth({
-  provider: 'google'
-})
+  provider: "google",
+});
 
 // Frontend - Login with Email
 const { data, error } = await supabase.auth.signInWithPassword({
-  email: 'user@example.com',
-  password: 'password'
-})
+  email: "user@example.com",
+  password: "password",
+});
 
 // Frontend - Get current user
-const { data: { user } } = await supabase.auth.getUser()
+const {
+  data: { user },
+} = await supabase.auth.getUser();
 
 // Frontend - JWT token automatically included in requests
 ```
@@ -206,7 +218,7 @@ Your Spring Boot services validate the JWT token from Supabase:
 # application.yml
 supabase:
   jwt:
-    secret: ${SUPABASE_JWT_SECRET}  # Get from Supabase dashboard
+    secret: ${SUPABASE_JWT_SECRET} # Get from Supabase dashboard
     issuer: https://soqgpysuxixbzbbdhbno.supabase.co/auth/v1
 ```
 
@@ -235,6 +247,7 @@ supabase start
 ```
 
 **What you get:**
+
 - PostgreSQL on `localhost:54322`
 - Supabase Studio on `localhost:54323` (like pgAdmin but better)
 - Auth server locally
@@ -242,6 +255,7 @@ supabase start
 - Realtime server locally
 
 **Benefits:**
+
 - ✅ Work offline
 - ✅ Faster development (no network latency)
 - ✅ Free local testing
@@ -249,6 +263,7 @@ supabase start
 - ✅ Same schema as production
 
 **Migration from Cloud to Local:**
+
 ```bash
 # Pull your existing schema from cloud
 supabase db pull
@@ -260,10 +275,12 @@ supabase db pull
 ### Option 2: Keep Using Cloud Supabase
 
 **Pros:**
+
 - No setup needed (you're already doing this)
 - Real data in one place
 
 **Cons:**
+
 - ❌ Need internet to develop
 - ❌ Can't easily reset/test
 - ❌ Risk of messing up production data
@@ -349,7 +366,7 @@ CREATE TABLE bestseller_svc.bestsellers (
     last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Recommendations Service Schema  
+-- Recommendations Service Schema
 CREATE SCHEMA IF NOT EXISTS recommendation_svc;
 
 CREATE TABLE recommendation_svc.recommendations (
@@ -363,6 +380,7 @@ CREATE TABLE recommendation_svc.recommendations (
 ```
 
 **Why separate schemas:**
+
 1. ✅ Service isolation - each service owns its data
 2. ✅ Independent deployment - change one service without affecting others
 3. ✅ Better security - services can't access each other's tables directly
@@ -375,6 +393,7 @@ CREATE TABLE recommendation_svc.recommendations (
 **Current Issue:** Services need to talk to each other
 
 **Example Scenarios:**
+
 - Orders Service needs product details (from Products Service)
 - Bestsellers Service needs to update when orders are placed
 - Recommendations Service needs user purchase history
@@ -426,7 +445,9 @@ Notification Service listens and sends confirmation email
 Based on your plant shop, you're missing:
 
 ### 1. API Gateway Service (CRITICAL)
+
 **Why you need it:**
+
 - Single entry point for frontend
 - Handles authentication once (instead of in each service)
 - CORS configuration in one place
@@ -436,7 +457,9 @@ Based on your plant shop, you're missing:
 **Port:** 8080
 
 ### 2. Notification Service
+
 **Features:**
+
 - Order confirmation emails
 - Shipping updates
 - Payment receipts
@@ -445,12 +468,15 @@ Based on your plant shop, you're missing:
 **Port:** 8086
 
 **Why separate service:**
+
 - Sending emails is slow, shouldn't block order creation
 - Can retry failed emails
 - Can batch notifications
 
 ### 3. Payment Service (If not using payment gateway directly)
+
 **Features:**
+
 - Integration with Razorpay/Stripe
 - Payment validation
 - Transaction history
@@ -511,6 +537,7 @@ WAD-project/
 ### Local Development Setup
 
 **1. Start Supabase Locally**
+
 ```bash
 cd ~/Documents/WAD-project
 supabase start
@@ -519,6 +546,7 @@ supabase start
 ```
 
 **2. Start Backend Services**
+
 ```bash
 # Terminal 1 - Products Service
 cd backend/products-service
@@ -538,6 +566,7 @@ docker-compose up
 ```
 
 **3. Start Frontend**
+
 ```bash
 cd frontend
 npm run dev
@@ -555,20 +584,24 @@ npm run dev
 **Why this is perfect for Plant.io:**
 
 ✅ **Beautiful, Modern Design**
+
 - Perfect for e-commerce
 - Professional look
 - Customers will trust it
 
 ✅ **You Own the Code**
+
 - Copy components into your project
 - Modify however you want
 - No package updates breaking your site
 
 ✅ **Built for React + Vite**
+
 - Works perfectly with your stack
 - TypeScript support built-in
 
 ✅ **Amazing Components for E-Commerce:**
+
 - Product cards
 - Shopping cart drawer
 - Search with filters
@@ -578,6 +611,7 @@ npm run dev
 - Toast notifications
 
 **Setup (5 minutes):**
+
 ```bash
 # In your frontend directory
 npx shadcn@latest init
@@ -592,6 +626,7 @@ npx shadcn@latest add badge
 ```
 
 **Example - Product Card Component:**
+
 ```
 Clean plant image
 Product name in nice typography
@@ -607,6 +642,7 @@ Rating stars
 ### Alternative: Material-UI (MUI)
 
 **If you prefer Material Design:**
+
 - More components out of the box
 - Familiar Google design
 - Heavier bundle size
@@ -676,18 +712,18 @@ public SecurityFilterChain filterChain(HttpSecurity http) {
 
 ## 📊 Technology Decisions Summary
 
-| Component | Your Choice | Why |
-|-----------|-------------|-----|
-| **Frontend Framework** | React 18 + Vite + TypeScript | You know it, fast development |
-| **UI Framework** | shadcn/ui + Tailwind CSS | Modern, beautiful, perfect for e-commerce |
-| **State Management** | TanStack Query + Zustand | Best practices for React |
-| **Backend** | Spring Boot 3.4.1 + Java 21 | Solid, scalable, what you started |
-| **API Gateway** | Spring Cloud Gateway | Standard for microservices |
-| **Database** | Supabase PostgreSQL | Great features, easy to use |
-| **Auth** | Supabase Auth ONLY | Simpler, cheaper, better integrated |
-| **Local DB** | Supabase CLI | Offline development, faster |
-| **Messaging** | RabbitMQ | Simple async communication |
-| **Deployment** | Docker Compose → Kubernetes later | Easy local dev, scalable production |
+| Component              | Your Choice                       | Why                                       |
+| ---------------------- | --------------------------------- | ----------------------------------------- |
+| **Frontend Framework** | React 18 + Vite + TypeScript      | You know it, fast development             |
+| **UI Framework**       | shadcn/ui + Tailwind CSS          | Modern, beautiful, perfect for e-commerce |
+| **State Management**   | TanStack Query + Zustand          | Best practices for React                  |
+| **Backend**            | Spring Boot 3.4.1 + Java 21       | Solid, scalable, what you started         |
+| **API Gateway**        | Spring Cloud Gateway              | Standard for microservices                |
+| **Database**           | Supabase PostgreSQL               | Great features, easy to use               |
+| **Auth**               | Supabase Auth ONLY                | Simpler, cheaper, better integrated       |
+| **Local DB**           | Supabase CLI                      | Offline development, faster               |
+| **Messaging**          | RabbitMQ                          | Simple async communication                |
+| **Deployment**         | Docker Compose → Kubernetes later | Easy local dev, scalable production       |
 
 ---
 
@@ -696,6 +732,7 @@ public SecurityFilterChain filterChain(HttpSecurity http) {
 ### Phase 1: Foundation (Week 1-2)
 
 **Week 1:**
+
 - [ ] Set up Supabase locally (`supabase init && supabase start`)
 - [ ] Create database schemas (product_svc, order_svc, user_svc, etc.)
 - [ ] Migrate products table to product_svc schema
@@ -704,6 +741,7 @@ public SecurityFilterChain filterChain(HttpSecurity http) {
 - [ ] Set up frontend with React + Vite + TypeScript
 
 **Week 2:**
+
 - [ ] Install shadcn/ui in frontend
 - [ ] Set up Supabase Auth (enable email + Google login)
 - [ ] Configure JWT validation in API Gateway
@@ -713,6 +751,7 @@ public SecurityFilterChain filterChain(HttpSecurity http) {
 ### Phase 2: Core Services (Week 3-4)
 
 **Week 3:**
+
 - [ ] Build Users Service
 - [ ] Create users table in user_svc schema
 - [ ] Implement user registration (sync with Supabase auth)
@@ -720,6 +759,7 @@ public SecurityFilterChain filterChain(HttpSecurity http) {
 - [ ] Connect frontend to Products API via Gateway
 
 **Week 4:**
+
 - [ ] Build Orders Service
 - [ ] Create orders and order_items tables
 - [ ] Implement shopping cart in frontend (Zustand)
@@ -729,6 +769,7 @@ public SecurityFilterChain filterChain(HttpSecurity http) {
 ### Phase 3: Enhanced Features (Week 5-6)
 
 **Week 5:**
+
 - [ ] Build Bestsellers Service
 - [ ] Set up RabbitMQ
 - [ ] Publish "OrderCreated" events
@@ -736,6 +777,7 @@ public SecurityFilterChain filterChain(HttpSecurity http) {
 - [ ] Create bestsellers section on homepage
 
 **Week 6:**
+
 - [ ] Build Recommendation Service
 - [ ] Simple recommendation algorithm (popular products)
 - [ ] Show recommendations on product detail pages
@@ -745,6 +787,7 @@ public SecurityFilterChain filterChain(HttpSecurity http) {
 ### Phase 4: Polish & Deploy (Week 7-8)
 
 **Week 7:**
+
 - [ ] Add product search and filters
 - [ ] Add product images (Supabase Storage)
 - [ ] Build admin panel for managing products
@@ -752,6 +795,7 @@ public SecurityFilterChain filterChain(HttpSecurity http) {
 - [ ] Payment integration (Razorpay/Stripe)
 
 **Week 8:**
+
 - [ ] Testing (unit, integration, E2E)
 - [ ] Set up Docker Compose for all services
 - [ ] Deploy to production
@@ -762,6 +806,7 @@ public SecurityFilterChain filterChain(HttpSecurity http) {
 ## 🎯 Next Steps - What to Do This Week
 
 ### Day 1-2: Set Up Local Supabase
+
 ```bash
 npm install -g supabase
 cd ~/Documents/WAD-project
@@ -772,7 +817,9 @@ supabase start
 Access Studio UI at `http://localhost:54323`
 
 ### Day 3-4: Update Products Service
+
 Change `application.properties`:
+
 ```properties
 # Before
 spring.datasource.url=jdbc:postgresql://db.soqgpysuxixbzbbdhbno.supabase.co:5432/postgres?currentSchema=plant_io
@@ -784,6 +831,7 @@ spring.datasource.password=postgres
 ```
 
 ### Day 5-7: Create Frontend
+
 ```bash
 cd ~/Documents/WAD-project
 npm create vite@latest frontend -- --template react-ts
@@ -799,15 +847,19 @@ npm run dev
 ## 🤔 Questions Answered
 
 ### "Should I use Clerk + Supabase or just Supabase?"
+
 **Answer: Just Supabase.** Simpler, cheaper, better integrated.
 
 ### "React + Vite vs Next.js?"
+
 **Answer: React + Vite.** You know it, faster for you to build.
 
 ### "Better UI framework than Carbon?"
+
 **Answer: shadcn/ui + Tailwind.** Modern, beautiful, perfect for e-commerce.
 
 ### "Local Supabase vs Cloud?"
+
 **Answer: Both.** Local for development, cloud for production.
 
 ---
@@ -826,18 +878,22 @@ npm run dev
 ## 📚 Learning Resources
 
 **Supabase:**
+
 - https://supabase.com/docs/guides/getting-started
 - https://supabase.com/docs/guides/auth
 
 **shadcn/ui:**
+
 - https://ui.shadcn.com/docs
 - https://ui.shadcn.com/examples
 
 **Spring Cloud Gateway:**
+
 - https://spring.io/projects/spring-cloud-gateway
 - https://www.baeldung.com/spring-cloud-gateway
 
 **TanStack Query:**
+
 - https://tanstack.com/query/latest
 
 ---
@@ -853,6 +909,7 @@ npm run dev
 Then let me know and I'll help you with the next steps!
 
 Would you like me to help with any specific part? For example:
+
 - Setting up the API Gateway?
 - Creating the frontend with shadcn/ui?
 - Writing the database migration scripts?

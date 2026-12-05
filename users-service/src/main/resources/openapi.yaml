@@ -3,19 +3,19 @@ info:
   title: Users Api
   version: "1.0"
 servers:
-- url: http://users-service/v1
+  - url: http://users-service/v1
 paths:
   /users/{user_id}:
     delete:
       parameters:
-      - description: Numeric id of user that needs to be deleted
-        explode: false
-        in: path
-        name: user_id
-        required: true
-        schema:
-          type: integer
-        style: simple
+        - description: Numeric id of user that needs to be deleted
+          explode: false
+          in: path
+          name: user_id
+          required: true
+          schema:
+            type: integer
+          style: simple
       responses:
         "200":
           description: OK
@@ -25,17 +25,17 @@ paths:
           description: Server Error
       summary: delete a user based on user_id
       x-accepts:
-      - application/json
+        - application/json
     get:
       parameters:
-      - description: Numeric id of user that needs to be fetched
-        explode: false
-        in: path
-        name: user_id
-        required: true
-        schema:
-          type: integer
-        style: simple
+        - description: Numeric id of user that needs to be fetched
+          explode: false
+          in: path
+          name: user_id
+          required: true
+          schema:
+            type: integer
+          style: simple
       responses:
         "200":
           description: OK
@@ -45,7 +45,7 @@ paths:
           description: Server Error
       summary: Get a user based on user_id
       x-accepts:
-      - application/json
+        - application/json
   /users/register:
     post:
       requestBody:
@@ -62,7 +62,7 @@ paths:
       summary: registers a new user
       x-content-type: application/json
       x-accepts:
-      - application/json
+        - application/json
   /users/add:
     post:
       requestBody:
@@ -79,7 +79,7 @@ paths:
       summary: registers a new user
       x-content-type: application/json
       x-accepts:
-      - application/json
+        - application/json
   /users/:
     put:
       requestBody:
@@ -97,7 +97,7 @@ paths:
           description: Server Error
       x-content-type: application/json
       x-accepts:
-      - application/json
+        - application/json
 components:
   schemas:
     new_user:
@@ -134,7 +134,7 @@ components:
           example: "560071"
           type: string
       required:
-      - email
+        - email
       type: object
     new_user_api:
       properties:
@@ -175,15 +175,15 @@ components:
           type: string
         user_type:
           enum:
-          - user
-          - admin
-          - csr
-          - custom
+            - user
+            - admin
+            - csr
+            - custom
           type: string
       required:
-      - auth_id
-      - email
-      - user_type
+        - auth_id
+        - email
+        - user_type
       type: object
     user_update:
       properties:
@@ -224,11 +224,11 @@ components:
           type: string
         user_type:
           enum:
-          - user
-          - admin
-          - csr
-          - custom
+            - user
+            - admin
+            - csr
+            - custom
           type: string
       required:
-      - user_id
+        - user_id
       type: object

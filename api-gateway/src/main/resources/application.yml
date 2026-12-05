@@ -2,15 +2,18 @@ management:
   endpoints:
     web:
       exposure:
-        include: '*'
-
+        include: "*"
 app:
-  jwt-secret: ${SUPABASE_JWT_SECRET}
+  security:
+    jwt:
+      issuer: ${KEYCLOAK_ISSUER:http://localhost:8090/realms/plantio}
 
 spring:
   security:
     oauth2:
-      resourceserver: {}
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://keycloak-auth:8080/realms/plantio/protocol/openid-connect/certs
 
   r2dbc:
     url: r2dbc:postgresql://supabase-pooler:6543/postgres?
@@ -77,8 +80,8 @@ spring:
             - TokenRelay
             - name: PermissionAuth
               args:
-                permissions: 
-                - "orders.create_order"
+                permissions:
+                  - "orders.create_order"
 
         - id: orders-by-order-id
           uri: lb://orders-service
@@ -89,8 +92,8 @@ spring:
             - TokenRelay
             - name: PermissionAuth
               args:
-                permissions: 
-                - "orders.get_order_by_order_id"
+                permissions:
+                  - "orders.get_order_by_order_id"
 
         - id: order-items-by-order-id
           uri: lb://orders-service
@@ -112,10 +115,10 @@ spring:
             - TokenRelay
             - name: PermissionAuth
               args:
-                permissions: 
-                - "orders.view_own"
-                - "orders.get_user_orders_by_user_id"
-                - "orders.view_all"
+                permissions:
+                  - "orders.view_own"
+                  - "orders.get_user_orders_by_user_id"
+                  - "orders.view_all"
 
         - id: order-update-address
           uri: lb://orders-service
@@ -127,7 +130,7 @@ spring:
             - name: PermissionAuth
               args:
                 permissions: "orders.update_address"
-        
+
         - id: order-update-status
           uri: lb://orders-service
           predicates:
@@ -177,9 +180,9 @@ spring:
             - TokenRelay
             - name: PermissionAuth
               args:
-                permissions: 
-                - "users.update_any"
-                - "users.update_own"
+                permissions:
+                  - "users.update_any"
+                  - "users.update_own"
 
         - id: users-get-by-id
           uri: lb://users-service
@@ -190,9 +193,9 @@ spring:
             - TokenRelay
             - name: PermissionAuth
               args:
-                permissions: 
-                - "users.view_all"
-                - "users.view_own"
+                permissions:
+                  - "users.view_own"
+                  - "users.view_all"
 
         - id: users-delete-by-id
           uri: lb://users-service
@@ -203,16 +206,25 @@ spring:
             - TokenRelay
             - name: PermissionAuth
               args:
-                permissions: 
-                - "users.delete_any"
-                - "users.delete_own"
+                permissions:
+                  - "users.delete_any"
+                  - "users.delete_own"
 
       globalcors:
-        corsConfigurations:
-          '[/**]':
-            allowedOrigins: '*'
-            allowedHeaders: '*'
-            allowedMethods: '*'
+        cors-configurations:
+          "[/**]":
+            allowedOrigins:
+              - "http://localhost:3000"
+              - "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
 
   application:
     name: api-gateway
@@ -227,9 +239,9 @@ eureka:
 logging:
   level:
     # Gateway routing and filter logs
-    org.springframework.cloud.gateway: DEBUG
-    org.springframework.http.server.reactive: DEBUG
-    org.springframework.web.reactive: DEBUG
-    
+    org.springframework.cloud.gateway: INFO
+    org.springframework.http.server.reactive: INFO
+    org.springframework.web.reactive: INFO
+
     # Netty payload, header, and connection logs
-    reactor.netty: DEBUG
+    reactor.netty: INFO

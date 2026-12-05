@@ -140,19 +140,19 @@ components:
         - price_per_unit
         - subtotal
       properties:
-       order_id:
-        type: integer
-       product_id:
-        type: integer
-       quantity: 
-        type: integer
-       price_per_unit:
-        type: number
-        format: double
-        minimum: 0
-        exclusiveMinimum: true
-       subtotal:
-        type: number
-        format: double
-        minimum: 0
-        exclusiveMinimum: true
+        order_id:
+          type: integer
+        product_id:
+          type: integer
+        quantity:
+          type: integer
+        price_per_unit:
+          type: number
+          format: double
+          minimum: 0
+          exclusiveMinimum: true
+        subtotal:
+          type: number
+          format: double
+          minimum: 0
+          exclusiveMinimum: true
