@@ -1,18 +1,23 @@
+FROM oven/bun:1 AS base
 
-FROM node:lts-alpine3.22
+FROM base AS install
+RUN mkdir -p /temp/prod
+COPY bff/package.json bff/bun.lock /temp/prod/
+RUN cd /temp/prod && bun install --frozen-lockfile --production
 
-WORKDIR /app
-
-COPY package.json .
-
-RUN npm install
-
-RUN npm i -g serve
-
+FROM base AS prerelease
+COPY --from=install /temp/prod/node_modules node_modules
 COPY . .
 
-RUN npm run build
+ENV NODE_ENV=production
+RUN cd bff && bun build ./src/index.ts --outdir ./dist --target bun --minify
+RUN cd ui && bun build ./src/index.ts --outdir ./dist --target bun --minify && cp -r dist/ ../bff/dist/public/
+RUN pwd && ls -lrth
 
-EXPOSE 3000
+FROM base AS release
+COPY --from=install /temp/prod/node_modules node_modules
+COPY --from=prerelease /home/bun/app/bff/dist .
 
-CMD [ "serve", "-s", "dist" ]
+USER bun
+EXPOSE 3000/tcp
+ENTRYPOINT [ "bun", "run", "index.js" ]

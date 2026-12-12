@@ -1,0 +1,14 @@
+{
+  "name": "my-app",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts"
+  },
+  "dependencies": {
+    "@hono/bun": "^1.0.1",
+    "hono": "^5.0.0"
+  },
+  "devDependencies": {
+    "@hono/cli": "^1.0.0",
+    "@types/bun": "latest"
+  }
+}
