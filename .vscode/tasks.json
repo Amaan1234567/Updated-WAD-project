@@ -13,13 +13,19 @@
 			"detail": "$(tools) Build all the Java projects in workspace."
 		},
 		{
-			"type": "npm",
-			"script": "build",
-			"path": "frontend",
-			"group": "build",
-			"problemMatcher": [],
-			"label": "npm: build - frontend",
-			"detail": "tsc -b && vite build"
+			"label": "frontend dev ui launch",
+			"type": "shell",
+			"command": "cd frontend/ui && $HOME/.bun/bin/bun run --hot src/index.html",
+		},
+		{
+			"label": "frontend dev bff launch",
+			"type": "shell",
+			"command": "cd frontend/bff && $HOME/.bun/bin/bun run --hot src/index.ts",
+			"options": {
+				"env": {
+					"PORT":"4343"
+				}
+			}
 		},
 		{
 			"label": "dev env launch",

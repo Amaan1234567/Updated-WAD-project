@@ -1,0 +1,6 @@
+ 
+#mainsection{
+  background-color: var(--background);
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}

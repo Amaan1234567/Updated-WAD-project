@@ -117,23 +117,24 @@ services:
     depends_on:
       product-service:
         condition: service_healthy
-  frontend:
-    container_name: frontend
-    image: plantio1/frontend:latest
-    ports:
-      - "3000:3000"
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-v", "localhost:3000"]
-      timeout: 10s
-      interval: 5s
-      retries: 3
-    env_file: "frontend/.env"
-    networks:
-      - plant-network
-    depends_on:
-      api-gateway:
-        condition: service_healthy
+  # frontend:
+  #   container_name: frontend
+  #   image: plantio1/frontend:latest
+  #   ports:
+  #     - "3000:3000"
+  #     - "4343:4343"
+  #   restart: unless-stopped
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-v", "localhost:3000"]
+  #     timeout: 10s
+  #     interval: 5s
+  #     retries: 3
+  #   env_file: "frontend/.env"
+  #   networks:
+  #     - plant-network
+  #   depends_on:
+  #     api-gateway:
+  #       condition: service_healthy
   keycloak-auth:
     container_name: keycloak-auth
     image: quay.io/keycloak/keycloak:26.8.1

@@ -20,4 +20,6 @@ COPY --from=prerelease /home/bun/app/bff/dist .
 
 USER bun
 EXPOSE 3000/tcp
+EXPOSE 4343/tcp
+ENV PORT=4343
 ENTRYPOINT [ "bun", "run", "index.js" ]
