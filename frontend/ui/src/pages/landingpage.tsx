@@ -1,10 +1,19 @@
 
 import LandingPageImage0 from "../assets/woman_in_stall_PhotoRoom.webp";
-import LandingPageImage1 from "../assets/pexels-markus-spiske-113335.jpg";
-import LandingPageImage2 from "../assets/cactus-404362_1920.jpg";
-import LandingPageImage3 from "../assets/pexels-kathrine-birch-12892827.jpg";
-import CarouselImage1 from "../assets/palm-1185677_1920.jpg"
-import CarouselImage2 from "../assets/pexels-_-1105019.webp"
+import CarouselImage1Mobile from "../assets/palm-1185677_1920.jpg" 
+import CarouselImage3Mobile from "../assets/cactus-404362_1920.jpg";
+import CarouselImage2Mobile from "../assets/pexels-kathrine-birch-12892827.jpg";
+import CarouselImage1 from "../assets/pexels-cottonbro-studio-4503268.webp"
+import CarouselImage2 from "../assets/pexels-markus-spiske-113335.jpg";
+import CarouselImage3 from "../assets/pexels-_-1105019.webp"
+
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 import "../styles/pages/landingpage.css"
 
@@ -12,19 +21,57 @@ export function LandingPage() {
   return (
     <>
       <div className="" id="content">
-        <div className="grid-cols-10 gap-2 p-10 hidden sm:grid" id="mainsection">
-          <p className="xl:text-[94px] lg:text-[64px] text-white leading-25 text-[45px] self-auto text-center col-span-10 md:col-span-4" id="catchy-title">
+        <div
+          className="grid-cols-10 gap-2 p-10 hidden sm:grid"
+          id="mainsection"
+        >
+          <p
+            className="xl:text-[94px] lg:text-[64px] text-white leading-25 text-[45px] self-auto text-center col-span-10 md:col-span-4"
+            id="catchy-title"
+          >
             Green Your Space with Our Lush Collection of Plants :)
           </p>
 
-            <img
-              src={LandingPageImage0}
-              className="w-full col-span-10 md:col-span-6"
-              aria-label="landing page image"
-            />
-          
+          <img
+            src={LandingPageImage0}
+            className="w-full col-span-10 md:col-span-6"
+            aria-label="landing page image"
+          />
         </div>
-        <div className="d-lg-none align-items-center p-0">
+        <Carousel
+          opts={{
+            align: "center",
+            loop: true,
+            dragFree: true,
+            skipSnaps: false,
+          }}
+          className="sm:display"
+        >
+          <CarouselContent>
+            <CarouselItem>
+              <img
+                src={CarouselImage1}
+                aria-label="man potting a plant"
+                className="aspect-video"
+              />
+            </CarouselItem>
+            <CarouselItem>
+              <img
+                src={CarouselImage2}
+                aria-label="man potting a plant"
+                className="aspect-video"
+              />
+            </CarouselItem>
+            <CarouselItem>
+              <img
+                src={CarouselImage3}
+                aria-label="an assortment of semi-potted green plants"
+                className="aspect-video"
+              />
+            </CarouselItem>
+          </CarouselContent>
+        </Carousel>
+        {/* <div className="d-lg-none align-items-center p-0">
           <div
             id="main_slideshow"
             className="LandingPage slide p-0"
@@ -99,10 +146,7 @@ export function LandingPage() {
               </div>
               <div className="LandingPage-item">
                 <picture>
-                  <source
-                                      srcSet={ CarouselImage1}
-                    media="(max-width:576px)"
-                  />
+                  <source srcSet={CarouselImage1} media="(max-width:576px)" />
                   <source
                     srcSet={CarouselImage2}
                     aria-label="Flowers"
@@ -121,17 +165,11 @@ export function LandingPage() {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
       <div className="container-fluid d-none p-5 d-md-flex organic">
         <div className="row">
-          <div className="col-md-3 align-content-center my-auto reveal leftimg">
-            <img
-              src="../pictures/woman watering plant green pallette-PhotoRoom.png-PhotoRoom.png"
-              aria-label="man potting a plant"
-              className="h-100 w-100 d-none d-md-flex"
-            />
-          </div>
+          <div className="col-md-3 align-content-center my-auto reveal leftimg"></div>
           <div className="col-md-6 align-content-center align-self-center">
             <h1
               className="display-2 align-content-center plant text-center
@@ -140,13 +178,7 @@ export function LandingPage() {
               All Organically Grown
             </h1>
           </div>
-          <div className="col-md-3 align-content-center d-none d-md-flex reveal rightimg">
-            <img
-              src="../pictures/man potting a plant.jpg"
-              aria-label="man potting a plant"
-              className="w-100"
-            />
-          </div>
+          <div className="col-md-3 align-content-center d-none d-md-flex reveal rightimg"></div>
         </div>
       </div>
       <div className="container-fluid px-0 mb-5 body-card position-relative">

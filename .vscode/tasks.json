@@ -28,6 +28,11 @@
 			}
 		},
 		{
+			"type": "shell",
+			"label": "start old WAD frontend",
+			"command": "cd $HOME/Documents/WAD-project && php -S localhost:3001"
+		},
+		{
 			"label": "dev env launch",
 			"type": "shell",
 			"command": "./scripts/build_dev.sh && docker-compose up -d",
