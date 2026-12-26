@@ -108,3 +108,4 @@ APIs:
 - `POST /recommendations/generate` : generates and stores recommendations for a user based on browsing/purchase history
 - `PUT /recommendations/{recommendation_id}/update` : updates recommendation score for a specific recommendation
 - `DELETE /recommendations/user/{user_id}/clear` : clears old recommendations for a user
+ 
